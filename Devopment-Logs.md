@@ -1,7 +1,7 @@
-# Table of Contents:
+# Table of Contents
 
-1. [11.14.2024](https://github.com/maozblan/cmpm121-finalProj/wiki/Devopment-Logs/_edit#devlog-entry---11142024)
-2. [11.21.2024](https://github.com/maozblan/cmpm121-finalProj/wiki/Devopment-Logs/_edit#devlog-entry---11212024)
+1. [11.14.2024](https://github.com/maozblan/cmpm121-finalProj/wiki/Devopment-Logs/#devlog-entry---11142024)
+2. [11.21.2024](https://github.com/maozblan/cmpm121-finalProj/wiki/Devopment-Logs/#devlog-entry---11212024)
 
 ***
 

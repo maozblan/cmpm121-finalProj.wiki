@@ -1,3 +1,14 @@
+# Table of Contents:
+
+1. [11.14.2024](https://github.com/maozblan/cmpm121-finalProj/wiki/Devopment-Logs/_edit#devlog-entry---11142024)
+2. [11.21.2024](https://github.com/maozblan/cmpm121-finalProj/wiki/Devopment-Logs/_edit#devlog-entry---11212024)
+
+***
+
+***
+
+***
+
 # Devlog Entry - 11.14.2024
 
 ## Introducing the Team
@@ -59,5 +70,39 @@ project will also be difficult.
 We as a team are hoping to better learn how to use the engine Godot. Some of 
 us have used the engine before but none of us are very familiar with it. We 
 also hope to learn how to design good software architecture. 
+
+***
+
+# Devlog Entry - 11.21.2024
+
+## How we satisfied the software requirements
+
+F0 Requirements:
+
+	[F0.a] You control a character moving over a 2D grid.
+	[F0.b] You advance time manually in the turn-based simulation.
+	[F0.c] You can reap or sow plants on grid cells only when you are near them.
+	[F0.d] Grid cells have sun and water levels. The incoming sun and water for each cell is somehow randomly generated each turn. Sun energy cannot be stored in a cell (it is used immediately or lost) while water moisture can be slowly accumulated over several turns.
+	[F0.e] Each plant on the grid has a distinct type (e.g. one of 3 species) and a growth level (e.g. “level 1”, “level 2”, “level 3”).
+	[F0.f] Simple spatial rules govern plant growth based on sun, water, and nearby plants (growth is unlocked by satisfying conditions).
+	[F0.g] A play scenario is completed when some condition is satisfied (e.g. at least X plants at growth level Y or above).
+
+- **F0.A:** We have a character that moves across the tilemap which is a 2D grid.
+- **F0.B:** Each new turn is triggered via the SPACE key. Nothing happens (other than possible player movement) until the next turn is triggered. Sun and water resources are distributed at the start of the turn and plants grow or wilt accordingly.
+- **F0.C:** The player can only sow or reap the cell that they are standing on. Right click sows the plant, left click reaps the plant. 
+- **F0.D:** There is a weather system that determines the sun and water level per cell using simplex noise. This information is then distributed to the map cell and consequently the plants. Water constantly accumulates in the map cell towards infinity. We currently do not do anything with the accumulation of water.
+- **F0.E:** We have two types of plants, flowers and wheat, indicated with different tile sprites. There are three stages of growth for each plant indicated by a different tile sprite.
+- **F0.F:** Plants can get sun, water, and plant data from the map. They know their location, so they have the ability to probe nearby cells. Each plant has a grow() function that takes this data, runs a simple logical operation on it, and changes the current growth level as a result. For example, the wheat grows slowly when sun and water are both less than three and grows faster when it is close to other wheat.
+- **F0.G:** Each plant on the field gives a plant value depending on their growth rate. The game ends (prints a message) when you hit 25 points.
+
+## Reflection
+
+We pretty much scrapped the roles given in the first devlog on November 14th because it felt like an odd splitting of tasks. We were very set about the engine and the tools we were using so there was not much exploratory research to do. Instead, we resplit the roles according to the systems that are required. Jaxon worked on the 2d map system, Aidan worked on the plant system, Lily worked on the player system, and Lyssa worked on the weather system. We then all came together on a call to piece the systems together. It was much easier and understandable that way. 
+
+Because of the time panic, there was not much thought put into the game rules. Learning Godot has taken longer than expected and certain systems were harder than expected to implement. We may not be able to make it as dynamic and emergent as we had originally hoped it to be. We also may run into issues with possible later requirements when we have to switch languages because we have recently discovered that C# on Godot 4.3 does not have a web-build option, so we were very right to state that the platform change will be the hardest. Just no one expected how hard it was going to be. But we'll see.
+
+There was also a quick issue with using the wrong cases. Half the team was using camel case and the other half snake case. The issue was quickly resolved though.
+
+There were no other notable issues.
 
 ***

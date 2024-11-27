@@ -108,7 +108,7 @@ There were no other notable issues.
 
 ***
 
-# Devlog Entry - 11.21.2024
+# Devlog Entry - 11.26.2024
 
 ## How we satisfied the software requirements
 
@@ -141,6 +141,8 @@ F1 Requirements:
 - **F1.B:** We have two save slots with it's respective load buttons. This data is persisted through the use of local storage.
 - **F1.C:** We have an autosave entry as a button that the player can click at anytime to load the autosave. Autosave triggers after every map update. We do not have the popup but the button is there always.
 - **F1.D:** The player can undo "next turn", "plant", and "reap" actions. Player movement does not currently do much or count for much so we didn't consider it a major action. Undos and redos are saved with the save slot. We did not set the redo buffer to be a certain max size. Player can redo all their undos if they have not preformed any other action.
+
+![AoS structure: Structures were made of two unit16s for sun and water level and 2 unit8s for plant type and plant level](https://github.com/maozblan/cmpm121-finalProj/blob/main/assets/structure.png)
 
 ## Reflection
 

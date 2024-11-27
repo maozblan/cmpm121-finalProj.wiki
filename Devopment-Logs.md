@@ -2,6 +2,7 @@
 
 1. [11.14.2024](https://github.com/maozblan/cmpm121-finalProj/wiki/Devopment-Logs/#devlog-entry---11142024)
 2. [11.21.2024](https://github.com/maozblan/cmpm121-finalProj/wiki/Devopment-Logs/#devlog-entry---11212024)
+3. [11.26.2024](https://github.com/maozblan/cmpm121-finalProj/wiki/Devopment-Logs/#devlog-entry---11262024)
 
 ***
 
@@ -104,5 +105,60 @@ Because of the time panic, there was not much thought put into the game rules. L
 There was also a quick issue with using the wrong cases. Half the team was using camel case and the other half snake case. The issue was quickly resolved though.
 
 There were no other notable issues.
+
+***
+
+# Devlog Entry - 11.21.2024
+
+## How we satisfied the software requirements
+
+F0 Requirements: 
+
+	[F0.a] You control a character moving over a 2D grid.
+	[F0.b] You advance time manually in the turn-based simulation.
+	[F0.c] You can reap or sow plants on grid cells only when you are near them.
+	[F0.d] Grid cells have sun and water levels. The incoming sun and water for each cell is somehow randomly generated each turn. Sun energy cannot be stored in a cell (it is used immediately or lost) while water moisture can be slowly accumulated over several turns.
+	[F0.e] Each plant on the grid has a distinct type (e.g. one of 3 species) and a growth level (e.g. “level 1”, “level 2”, “level 3”).
+	[F0.f] Simple spatial rules govern plant growth based on sun, water, and nearby plants (growth is unlocked by satisfying conditions).
+	[F0.g] A play scenario is completed when some condition is satisfied (e.g. at least X plants at growth level Y or above).
+
+- **F0.A:** Player is a red square walking on a 10x10 grid of blue squares.
+- **F0.B:** Time is advanced by pressing the space bar. Plants do not grow or wither if space is never pressed.
+- **F0.C:** You can only reap or sow on the cell you are standing on. Which you are very near.
+- **F0.D:** Grid cells save water and sun levels in the data structure. The sun and water levels are generated at seeded random, giving each cell 3-7 sun and 3-7 water. Water levels accumulate in the cell (they still don't do anything) and sun levels are overwritten each turn. We switched off of noise as it was hard to get a noise function import and the previous idea with noise didn't work very well either.
+- **F0.E:** We have 2 species of plants indicated in colors. One species of of yellow plants and one species of green plants. Their growth levels are indicated via the number inside the grid cell. This number can currently increase infinitely given resources.
+- **F0.F:** Both plants need 2 waters and 2 suns each turn to grow. They then need different breakpoints to spread with plant 2 (the green one) spreading much faster than plant 2 (they yellow one) as they need less water and less sun to spread).
+- **F0.G:** The win condition is a bit complicated. You need to balance plant 1 and plant 2 to grow at appropriate levels (levels >= 4) and plant 2 (yellow ones) must take up more space on the grid compared to plant 1 (green ones). You will get a window alert when you win the game.
+
+F1 Requirements: 
+
+	[F1.a] The important state of your game's grid must be backed by a single contiguous byte array in AoS or SoA format. If your game stores the grid state in multiple format, the byte array format must be the primary format (i.e. other formats are decoded from it as needed).
+	[F1.b] The player must be able to manually save their progress in the game. This must allow them to load state and continue play another day (i.e. after quitting the game app). The player must be able to manage multiple save files/slots.
+	[F1.c] The game must implement an implicit auto-save system to support recovery from unexpected quits. (For example, when the game is launched, if an auto-save entry is present, the game might ask the player "do you want to continue where you left off?" The auto-save entry might or might not be visible among the list of manual save entries available for the player to load as part of F1.b.)
+	[F1.d] The player must be able to undo every major choice (all the way back to the start of play), even from a saved game. They should be able to redo (undo of undo operations) multiple times.
+
+- **F1.A:** Map state is stored in AoS format (see picture below). Game state is stored as the byte array + a couple other numbers extraneous data (such as turn number) in a structure.
+- **F1.B:** We have two save slots with it's respective load buttons. This data is persisted through the use of local storage.
+- **F1.C:** We have an autosave entry as a button that the player can click at anytime to load the autosave. Autosave triggers after every map update. We do not have the popup but the button is there always.
+- **F1.D:** The player can undo "next turn", "plant", and "reap" actions. Player movement does not currently do much or count for much so we didn't consider it a major action. Undos and redos are saved with the save slot. We did not set the redo buffer to be a certain max size. Player can redo all their undos if they have not preformed any other action.
+
+## Reflection
+
+We were talking with another group working in Godot about upcoming software requirements. Because there is a requirement for "mobile play" and Godot 4.3 C# cannot compile into web build, our original plan to switch from GDScript to C# for platform switch did not work anymore. Instead, we switched to Typescript/HTML5 for F1 because the entire team was familiar with it so we can work quickly and catch up with the wasted time.
+
+Later, we plan on switching again from HTML5 to Svelte for our platform switch in F2. Since the clues were released with F0, we should have looked closer and done C# to GDscript if we intended to stay on Godot.
+
+There was a lot of UI problems with our previous version as none of the information is ever displayed on the screen for the player to understand how to play the game and even the win is only logged in console. This time, we made some minimal UI to at least explain what was going on for the game and a window alert to tell the player that they have won the game. We did not go very deep into the UI because the rendering platform will be changed in the next assignment. Also our artist did not have time to make UI assets yet.
+
+On a side note: the Professor released an announcement for the having a Production Lead to ensure things are turned in on time. It has been me (hello it's Lyssa :D) being the Production Lead since I have beein compiling our experiences into these Devlogs so far and scheduling meetings.
+
+Here is a list of other issues we ran into and took a while to fix (but did fix):
+
+- structuring data for save files
+- stringifying and parsing array buffers for save and load
+- deno not liking document.cookie
+- deno not liking an attempt to import a noise library
+- a bit of accidentally breaking code after refactoring
+- error with using space bar for next turn after clicking any button because of button focusing
 
 ***

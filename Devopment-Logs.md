@@ -3,6 +3,7 @@
 1. [11.14.2024](https://github.com/maozblan/cmpm121-finalProj/wiki/Devopment-Logs/#devlog-entry---11142024)
 2. [11.21.2024](https://github.com/maozblan/cmpm121-finalProj/wiki/Devopment-Logs/#devlog-entry---11212024)
 3. [11.26.2024](https://github.com/maozblan/cmpm121-finalProj/wiki/Devopment-Logs/#devlog-entry---11262024)
+4. [12.04.2024](https://github.com/maozblan/cmpm121-finalProj/wiki/Devopment-Logs/#devlog-entry---12042024)
 
 ***
 
@@ -160,5 +161,109 @@ Here is a list of other issues we ran into and took a while to fix (but did fix)
 - deno not liking an attempt to import a noise library
 - a bit of accidentally breaking code after refactoring
 - error with using space bar for next turn after clicking any button because of button focusing
+
+***
+
+# Devlog Entry - 12.04.2024
+
+## How we satisfied the software requirements
+
+F0.A-F to F1.A-D no change in fulfilling the requirements. Refer to older devlogs for more information.
+
+- **F0.G**: We have changed the win condition to be score based. Plant type and growth value will be given a certain point value. The sum of all point values on the grid is the current player score.
+- We have also changed how water is accumulated with "chance of rain" (see external DSL notes below)
+- We have edited the plant types to have more plant types and increased range of behaviors (plants can now die)
+
+F2 Requirements:
+	[F2.a] External DSL for scenario designs
+	[F2.b] Internal DSL for plant types and growth conditions
+	[F2.c] Switch to an alternate platform
+
+### External DSL for Scenario Design
+We have an external DSL in as a YAML file that gets parsed into an object and used for the rest of the typescript files. Currently, the scenarios that can be edited includes a one time event of rain chance and repeating event of rain chance. This decides how likely a cell gets a random water value that around. Rain chance is defaulted to zero if not set in external DSL. The number of pointed needed for our new win condition is also stored here. Editing the external DSL and reloading the game will instantly apply changes.
+
+Here is our sample structure:
+```yaml
+events:
+  one_time_event:
+    - turn: 5
+    - chance_of_rain: 0.9
+  repeating_event:
+    - starting_turn: 6
+    - every: 2
+    - chance_of_rain: 0.5
+win_conditions:
+  point_requirement: 100
+```
+
+One time events happen once on the specified turn. Repeating events start a specific turn and repeats depending on the value in "every". Chance of rain is a float between 0.0 and 1.0 inclusive. Point requirement for win condition can be any integer number.
+
+### Internal DSL for Plants and Growth Conditions
+
+Plants are defined in an internal DSL TypeScript object. It contains base attributes for the plant including max level, water consumption, and expand level. It also contains conditions for the plants to grow, decay, and expand, based on cell water and sun levels, ideal friendly neighbor ranges, max number of hostile neighbors (tolerance). The internal DSL also provided a place to define friendly and hostile neighbors used for consideration of these conditions. It also stores a color value the view component can use to place the plant, as well as a placeholder for eventual image asset paths.
+
+We used the power of types in TypeScript to have strict control over the format of the internal DSL. For examples, plant conditions use interfaces with expected behaviors. We also have the power of comments that normal JSON files would not give.
+
+Here is a sample for one of our plants:
+```ts
+{
+	// grow fast, expand fast, weak to other plants
+	name: "Flower",
+	imgUrl: "",
+	maxLevel: 5,
+	expandLevel: 3,
+	waterConsumption: 1,
+	scoreMultiplier: 2,
+	expandConditions: {
+		water: 4,
+		sun: 6,
+		chance: 0.9,
+		tolerance: 3,
+	},
+	growConditions: {
+		water: 4,
+		sun: 5,
+		chance: 0.8,
+	},
+	decayConditions: {
+		water: 2,
+		chance: 1,
+		sun: 3,
+		tolerance: 1,
+	},
+	friendlyNeighbors: [0, 1],
+	enemyNeighbors: [0, 2, 3],
+	color: "rgb(229, 162, 56)",
+},
+```
+
+Our types are stored in `index.d.ts` to be accessable across the project without having to import in every file. Here is our type for plant conditions that is used for expand, grow, and decay conditions:
+```ts
+interface PlantConditions {
+  water?: number;
+  sun?: number;
+  chance: number;
+  minNeighbors?: number;
+  maxNeighbors?: number;
+  tolerance?: number; // how many opponent plants can be tolerated
+}
+```
+
+### Switch to Alternate Platform
+
+We had a panic platform switch during the swap between F0 and F1 so we completely scrapped the original idea of swapping from GDScript to C# for our platform switch. Because we switched to HTML5/TS in F1, we needed another platform switch for F2. We ultimately went with Svelte because it mostly changed our views (the project was formatted in MVC since F1).
+
+We have swapped the platform over from HTML5 to Svelte. The integration at first was relatively simple, then we did more edits to make the Svelte files more "Svelte-like" by taking out our old observer pattern that refreshed the display on player interaction and used Svelte states instead.
+
+Because of the use of Svelte states, some objects had to be changed to be "writable" so Svelte can keep track of it. Other than that, only the files taking care of views had to change. Controllers and models were pretty much untouched (other than type Writable changes).
+
+
+## Reflection
+
+We had a lot of issues with getting Deno to work with YAML parsing. Ultimately we had to go to Professor Adam for help on that.
+
+Later when switching to Svelte, there were huge issues with "no default export", which caused us to change from Deno to Nodejs. However, it turned out to be an issue with Svelte Intellisense on VSCode turning itself off.
+
+Overall, F2 was not difficult but the journey was definitely rocky. We had a lot of points where one person would get completely stuck and the group would come together to try and help them but nobody could figure it out. Then there was a couple days of sitting around and researching before any progress could get made.
 
 ***

@@ -109,7 +109,7 @@ There were no other notable issues.
 
 ***
 
-# Devlog Entry - 11.21.2024
+# Devlog Entry - 11.26.2024
 
 ## How we satisfied the software requirements
 
@@ -143,6 +143,8 @@ F1 Requirements:
 - **F1.C:** We have an autosave entry as a button that the player can click at anytime to load the autosave. Autosave triggers after every map update. We do not have the popup but the button is there always.
 - **F1.D:** The player can undo "next turn", "plant", and "reap" actions. Player movement does not currently do much or count for much so we didn't consider it a major action. Undos and redos are saved with the save slot. We did not set the redo buffer to be a certain max size. Player can redo all their undos if they have not preformed any other action.
 
+![AoS structure: Structures were made of two unit16s for sun and water level and 2 unit8s for plant type and plant level](https://github.com/maozblan/cmpm121-finalProj/blob/main/assets/structure.png)
+
 ## Reflection
 
 We were talking with another group working in Godot about upcoming software requirements. Because there is a requirement for "mobile play" and Godot 4.3 C# cannot compile into web build, our original plan to switch from GDScript to C# for platform switch did not work anymore. Instead, we switched to Typescript/HTML5 for F1 because the entire team was familiar with it so we can work quickly and catch up with the wasted time.
@@ -175,6 +177,7 @@ F0.A-F to F1.A-D no change in fulfilling the requirements. Refer to older devlog
 - We have edited the plant types to have more plant types and increased range of behaviors (plants can now die)
 
 F2 Requirements:
+
 	[F2.a] External DSL for scenario designs
 	[F2.b] Internal DSL for plant types and growth conditions
 	[F2.c] Switch to an alternate platform

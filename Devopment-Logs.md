@@ -4,6 +4,7 @@
 2. [11.21.2024](https://github.com/maozblan/cmpm121-finalProj/wiki/Devopment-Logs/#devlog-entry---11212024)
 3. [11.26.2024](https://github.com/maozblan/cmpm121-finalProj/wiki/Devopment-Logs/#devlog-entry---11262024)
 4. [12.04.2024](https://github.com/maozblan/cmpm121-finalProj/wiki/Devopment-Logs/#devlog-entry---12042024)
+5. [12.08.2024](https://github.com/maozblan/cmpm121-finalProj/wiki/Devopment-Logs/#devlog-entry---12082024)
 
 ***
 
@@ -268,5 +269,53 @@ We had a lot of issues with getting Deno to work with YAML parsing. Ultimately w
 Later when switching to Svelte, there were huge issues with "no default export", which caused us to change from Deno to Nodejs. However, it turned out to be an issue with Svelte Intellisense on VSCode turning itself off.
 
 Overall, F2 was not difficult but the journey was definitely rocky. We had a lot of points where one person would get completely stuck and the group would come together to try and help them but nobody could figure it out. Then there was a couple days of sitting around and researching before any progress could get made.
+
+***
+
+# Devlog Entry - 12.08.2024
+
+## How we satisfied the software requirements
+
+### F0+F1+F2
+
+F0-F2 no notable changes.
+
+F3 Requirements:
+
+	[F3.a] internationalization
+	[F3.b] localization
+	[F3.c] mobile installation and mobile play
+	[F3.d] offline mobile play
+
+### Internationalization
+
+The game is internationalized by integrating the `svelte-i18n` module, which allows the integration of multiple languages via a JSON file for each provided language. Strings presented to the player are accessed by their tokens so that relevant translations can be slotted in (the token "title" can have the value "Plant Game" for english or "Juego de Plantas" for spanish). Incomplete translation packs will default to the english translation for any tokens not translated.
+
+These JSONs can be accessed, edited, and added to in the locales directory, by creating a new JSON file. The languages can then be made available for the game in `i18n.ts` by importing the language pack and using the `addMessages()` function provided by `svelte-i18n`. Languages are automatically set to the user's location through `getLocaleFromNavigator()` but can be manually set as well.
+
+### Localization
+
+Currently, our game supports the provided languages: English, Spanish, Chinese Mandarin (logographic), and Arabic (right to left). This can be changed in the source code (as of right now we did not implement a way to change it in the client side) and will show on reload. All translations from English was done through Brace by simply asking to translate English text line by line. On download, the whichever language is selected by the user in the source code will be the language of the downloaded app.
+
+Most of our right to left localization problems was taken care of by having things being center aligned. We have yet to implement right to left language localization in UI placement.
+
+### Mobile Installation
+
+The game allows for mobile installation using Progressive Web App. This makes it installable on pretty much any device when the user opens the website on the mobile device (the link to our website can be found under the About section on the Github Code page). The main issue with getting this working was that Vite changed the file system between what it is in the editor, what it is while locally hosted, and what it is in GitHub pages. The specific problem with this was that the images and manifest files were different on GitHub, so Aidan had to figure out what they were changed to and update the filenames in the code. Aidan wasn't quite sure if the way the file names changed was consistent across devices, so we handled it more elegantly for F3.D. We also had to meet a bunch of requirements for it to be installable. It had to have images of certain sizes, a name, and a start URL.
+
+### Mobile Play (Offline)
+
+To enable offline play, Aidan added a service worker to install, activate, and fetch the game data. He faced the same challenges with Vite for implementing this (see previous section), but it was worse. The service worker doesn't even appear if the wrong name is set because it's dynamically added during runtime. The final name was also not visible in the inspector. To solve this, Aidan completely overrode the settings in vite.config.js to not change the names of the files at all. After this, it went pretty smoothly. This also made the way the code was handling the manifest for the mobile app more elegant.
+ 
+
+## Reflection
+
+Our team took a really big gamble and essentially put the brunt of F3 onto two people: Aidan and Jaxon. In the meantime, Lily and Lyssa worked on bettering the UI for the final presentation (we are not done yet, we will write an additional devlog when we do finish). We are still splitting the group by task and going off of there.
+
+Aidan started working on F3 while the rest of us were still finishing F2 and did the mobile installation and mobile play. Jaxon worked on internationalization and localization. As of right now, Lily has gotten all the plant and field assets in along with the player and some of the UI overlay. Lyssa is moreso working to integrate the assets into svelte.
+
+Because of the Thanksgiving break last week and the looming pressure of finals, we did not have as much time to work this week and did our work completely asynchornously. By the power of discord, we were still able to coordinate, despite not having our weekly to bi-weekly check in meeting.
+
+Our game has definitely evovled to be more game-like instead of purely following the instructions and the instructions only (case and point, UI). We hope do be able to finish a bit more (including mobile friendly UI redesign) before the presenation on the coming Tuesday.
 
 ***

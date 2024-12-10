@@ -5,6 +5,7 @@
 3. [11.26.2024](https://github.com/maozblan/cmpm121-finalProj/wiki/Devopment-Logs/#devlog-entry---11262024)
 4. [12.04.2024](https://github.com/maozblan/cmpm121-finalProj/wiki/Devopment-Logs/#devlog-entry---12042024)
 5. [12.08.2024](https://github.com/maozblan/cmpm121-finalProj/wiki/Devopment-Logs/#devlog-entry---12082024)
+6. [12.10.2024](https://github.com/maozblan/cmpm121-finalProj/wiki/Devopment-Logs/#devlog-entry---12102024)
 
 ***
 
@@ -317,5 +318,39 @@ Aidan started working on F3 while the rest of us were still finishing F2 and did
 Because of the Thanksgiving break last week and the looming pressure of finals, we did not have as much time to work this week and did our work completely asynchornously. By the power of discord, we were still able to coordinate, despite not having our weekly to bi-weekly check in meeting.
 
 Our game has definitely evovled to be more game-like instead of purely following the instructions and the instructions only (case and point, UI). We hope do be able to finish a bit more (including mobile friendly UI redesign) before the presenation on the coming Tuesday.
+
+***
+
+# Devlog Entry - 12.10.2024
+
+Hello hello. A bit of a short one this time. This is an additional devlog to finish up our Mobile UI portion of the game. There are no changes to the how F0-F3 is implemented, just how it is represented.
+
+## Mobile UI Updates
+
+The game is now fully playable on mobile with it's own mobile UI, however, due to the limitations of time, it only works well for phones that have a taller aspect ratio as the layers would start stacking on top of each other when the phone screen is short.
+
+### Assets
+
+All in-game assets are done by Lily Chen, using Clip Studio Paint for references and designs and pixel studio for all the in-game pixel assets. Assets are scaled 16:1 for better resolution.
+
+### UI Implementation
+
+UI implementation was all done in Svelte, mostly by Lyssa Li. It now fully uses Svelte's conditional rendering to create changes. There is a cool thing Lyssa did with the player animation using transforms on a character sprite sheet to only showcase part of the character. Here is a gif showcasing the logic. The red outline shows where the player character will be displayed. All spites outside the red outline is hidden in the final version.
+
+![character animation logic](https://github.com/maozblan/cmpm121-finalProj/blob/main/assets/playerAnimLogic.gif)
+
+## Nodes for Future Updates
+
+There a couple of bugs with sizing and dimensions on the mobile version (we mostly used did the mobile testing on Firefox's responsive design mode and that did not transfer very well over to the actual mobile version).
+
+As of right now, the game state is store in-optimally so the accessing and conditional rendering in Svelte is a bit messy, but it does work for the size of game we have now. This most likely would not get fixed in the near or far future unless someone has a lot of time and reworks a good 60-70% of the `models` and `controllers` code.
+
+## Reflection
+
+Honestly, to be very very honest, the amount of crunch done in the past 3 days to get a fully functional and hand-made mobile UI design for the final presentation (today, 12.10.2024 at 16:00) was not exactly worth it. However, it sets a good a base-line for the project if it were to be continued past the end of this class. Mutliple members of this group do showcase interest in doing so but it will be wholly up to time constraints throughout the rest of the schoolyear and past that.
+
+For now, the project will go onto hiatus, it was a good journey here. o7
+
+\- Lyssa (who wrote all the devlogs)
 
 ***
